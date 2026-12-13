@@ -1,84 +1,119 @@
 package dic10;
 
+import java.util.Scanner;
+
 //1 ricarica 2 tariffa 3 chiama 4 credito 5 contatore chiamate 6 azzera chiamate 7 spegni
 public class Cellulare {
 	// variabili private non inizializzate
-	private int creditoDisponibile = 5;
-	private int chiamateEffettuate;
-	private double tariffa;
-	String numero;
-	int minuti;
-	int importo;
-	int sceltaImporto;
-	
-	// mi creo il metodo per la ricarica, primo step
-	public void eseguiRicarica() {
+		private double creditoDisponibile;
+		private int chiamateEffettuate;
+		private double tariffa;
+		private Scanner input = new Scanner(System.in);
 		
-		switch (sceltaImporto) {
-			case 1:
-				importo = 5;
-				break;
-			case 2:
-				importo = 10;
-				break;
-			case 3:
-				importo = 25;
-				break;
-			default: 
-				System.out.println("Importo non valido, ritenta!");
-				return;
+		// variabili aggiuntive public
+		int importo;
+		String numero;
+		int minuti;
+		double costo;
+		
+		// metodo per la ricarica 1
+		public void ricarica () {
+			System.out.println("Inserisci l'importo della ricarica: ");
+			System.out.println("1. 5 euro");
+			System.out.println("2. 10 euro");
+			System.out.println("3. 25 euro");
+			
+			importo = input.nextInt();
+			
+			switch (importo) {
+				case 1:
+					creditoDisponibile += 5;
+					break;
+				case 2:
+					creditoDisponibile += 10;
+					break;
+				case 3:
+					creditoDisponibile += 25;
+					break;
+				default:
+					System.out.println("L'importo da te selezionato non è valido. Ritenta!");
+					break;
+			}
+			
+			System.out.println("La ricarica è stata effettuata con successo! Grazie e arrivederci!");
+			System.out.println("Il tuo credito disponibile aggiornato è di: " + creditoDisponibile + " euro");
 		}
-	}
-	
-	// metodo tariffa
+		
+		// metodo per impostare la tariffa 2
 		public void impostaTariffa() {
-		        System.out.print("Tariffa impostata a " + tariffa + " cent/min.");
+			System.out.println("Inserisci la tariffa da te desiserata in centesimi al minuto:");
+			tariffa = input.nextDouble();
+			
+			if (tariffa <= 0) {
+				System.out.println("Tariffa non valida, per poter effettuare chiamate la tua tariffa deve essere di almeno 			dieci euro!");
+				tariffa = 0;
+			} else {
+				System.out.println("La tua tariffa di " + tariffa + " euro è stata impostata correttamente. Grazie");
+			}
 		}
 		
-	// metodo chiama
+		// metodo per impostare le chiamate 3
 		public void chiama() {
-			if (creditoDisponibile <= 0) {
-	            System.out.println("Credito insufficiente. Effettuare una ricarica.");
-	            return;
-	        }
-
-	        if (tariffa <= 0) {
-	            System.out.println("Nessuna tariffa impostata.");
-	            return;
-	        }
-
-	        double costo = (tariffa * minuti) / 100.0; 
-	        
-	        chiamateEffettuate++;
-
-	        System.out.print("\nChiamata verso il numero " + numero);
-
-	        if (creditoDisponibile >= costo) {
-	            creditoDisponibile -= costo;
-	            System.out.println("Chiamata terminata correttamente.");
-	            System.out.println("Costo chiamata: " + costo + " €");
-	            System.out.println("Credito residuo: " + creditoDisponibile + " €");
-	        } else {
-	            creditoDisponibile = 0;
-	            System.out.println("[SMS] Credito insufficiente.");
-	            System.out.println("[SMS] Chiamata interrotta e credito azzerato.");
-	        }
-	    }
-	
-	// metodo credito
-	public void mostraCredito() {
-		System.out.println("Il tuo credito disponibile iniziale è di " + creditoDisponibile + " euro. Effettua una 							ricarica");
-	}
-	
-	// metdodo chiamate effettuate
-	public void mostraChiamate() {
-		System.out.println("Nell'ultimo mese hai effettuato " + chiamateEffettuate + " in totale");
-	}
-	
-	// metodo azzera chiamate
-	public void azzeraChiamate() {
-		chiamateEffettuate = 0;
-		System.out.println("Hai azzerato le tue chiamate");
-	}
+			
+			if (creditoDisponibile <=0 || tariffa <= 0) {
+				System.out.println("Impossibile effettuare una chiamata. Controlla il tuo credito disponibile o imposta 			un'altra tariffa!");
+				return;
+			}
+			
+			System.out.println("Inserisci il numero telefonico che desideri chiamare: ");
+			numero = input.nextLine();
+			
+			input.nextLine();
+			
+			System.out.println("Inserisci la durata della chiamatta in minuti: ");
+			minuti = input.nextInt();
+			
+			if (minuti <= 0) {
+				System.out.println("Durata della chiamata non valida");
+				return;
+			}
+			
+			// costo della chiamata
+			costo = (tariffa * minuti) / 100;
+			chiamateEffettuate++;
+			
+			System.out.println("Stai chiamando il seguente numero: " + numero);
+			
+			if (creditoDisponibile < costo) {
+				System.out.println("Il tuo credito non è sufficiente per effettuare la chiamata");
+				creditoDisponibile = 0;
+			} else {
+				creditoDisponibile -= costo;
+				
+				System.out.println("Chiamata terminata, il costo della chiamata è di " + costo + " euro");
+			}
+			
+			System.out.println("Il tuo credito residuo è di " + creditoDisponibile + " euro"); 
+		}
+		
+		// metodo per visualizzare il credito 4
+		public void visualizzaCredito() {
+			System.out.println("Il tuo credito disponibile è di " + creditoDisponibile + " euro");
+		}
+		
+		// metodo per vidualizzare le chiamate 5
+		public void visualizzaChiamate() {
+			System.out.println("Hai effettuato un totale di " + chiamateEffettuate);
+		}
+		
+		// metodo per azzerare le chiamate 6
+		public void azzeraChiamate() {
+			chiamateEffettuate = 0;
+			System.out.println("Il tuo registro chiamate è stato svuotato");
+			
+			input.close();
+			System.exit(0);
+		}
+		
 		
 }
