@@ -24,33 +24,40 @@ public class Cellulare {
 			System.out.println("3. 25 euro");
 			
 			importo = input.nextInt();
+			boolean ricaricaEffettuata = false;
 			
 			switch (importo) {
 				case 1:
 					creditoDisponibile += 5;
+					ricaricaEffettuata = true;
 					break;
 				case 2:
 					creditoDisponibile += 10;
+					ricaricaEffettuata = true;
 					break;
 				case 3:
 					creditoDisponibile += 25;
+					ricaricaEffettuata = true;
 					break;
 				default:
 					System.out.println("L'importo da te selezionato non è valido. Ritenta!");
 					break;
 			}
 			
+			if (ricaricaEffettuata) {
 			System.out.println("La ricarica è stata effettuata con successo! Grazie e arrivederci!");
 			System.out.println("Il tuo credito disponibile aggiornato è di: " + creditoDisponibile + " euro");
+			}
+			
 		}
 		
 		// metodo per impostare la tariffa 2
 		public void impostaTariffa() {
-			System.out.println("Inserisci la tariffa da te desiserata in centesimi al minuto:");
+			System.out.println("Inserisci la tariffa da te desiserata in euro al minuto:");
 			tariffa = input.nextDouble();
 			
 			if (tariffa <= 0) {
-				System.out.println("Tariffa non valida, per poter effettuare chiamate la tua tariffa deve essere di almeno 			dieci euro!");
+				System.out.println("Tariffa non valida!");
 				tariffa = 0;
 			} else {
 				System.out.println("La tua tariffa di " + tariffa + " euro è stata impostata correttamente. Grazie");
@@ -110,10 +117,11 @@ public class Cellulare {
 		public void azzeraChiamate() {
 			chiamateEffettuate = 0;
 			System.out.println("Il tuo registro chiamate è stato svuotato");
-			
-			input.close();
-			System.exit(0);
 		}
 		
-		
+		// metodo per spegnere il telefono 7
+		public void spegniTelefono() {
+			System.out.println("Spegnimento dispositivo. Arrivederci!");
+		}
+
 }

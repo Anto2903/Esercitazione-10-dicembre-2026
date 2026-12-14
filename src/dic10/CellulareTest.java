@@ -47,7 +47,7 @@ public class CellulareTest {
 					mioCellulare.azzeraChiamate();
 					break;
 				case 7:
-					System.out.println("Spegnimento dispositivo. Arrivederci!");
+					mioCellulare.spegniTelefono();
 					break;
 				default:
 					System.out.println("Opzione non valida. Ritenta!");
