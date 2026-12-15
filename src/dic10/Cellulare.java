@@ -86,7 +86,7 @@ public class Cellulare {
 			}
 			
 			// costo della chiamata
-			costo = (tariffa * minuti) / 100;
+			costo = tariffa * minuti;
 			chiamateEffettuate++;
 			
 			System.out.println("Stai chiamando il seguente numero: " + numero);
